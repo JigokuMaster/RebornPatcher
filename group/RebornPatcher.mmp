@@ -1,0 +1,56 @@
+
+TARGET RebornPatcher.exe
+TARGETTYPE exe
+UID 0 0xEFA28201
+
+CAPABILITY AllFiles
+//ReadUserData WriteUserData 
+
+EPOCHEAPSIZE 0x1000 0x500000
+EPOCSTACKSIZE 80000
+
+SYSTEMINCLUDE /epoc32/include
+USERINCLUDE ../inc
+
+
+SOURCEPATH ..\src
+SOURCE main.cpp
+//SOURCE aes.cpp
+SOURCE stringutils.cpp
+SOURCE fileutils.cpp
+SOURCE utils.cpp
+SOURCE rstringbuf.cpp
+//SOURCE phone.cpp
+SOURCE Data.cpp
+SOURCE AbstractLine.cpp
+SOURCE LineEmpty.cpp
+SOURCE LineComment.cpp
+SOURCE LineAbs.cpp
+SOURCE LineSnr.cpp
+SOURCE LineRel.cpp
+SOURCE LineOrdSnr.cpp
+SOURCE LineOrdRel.cpp
+SOURCE LineReturn.cpp
+SOURCE LineInfo.cpp
+SOURCE LineError.cpp
+SOURCE LineSuper.cpp
+SOURCE RomPatcherEngine.cpp 
+
+SOURCEPATH ../data
+
+START RESOURCE RebornPatcher_reg.rss
+#ifdef WINSCW
+TARGETPATH \private\10003a3f\apps
+#else
+TARGETPATH \private\10003a3f\import\apps
+#endif
+END //RESOURCE
+
+LIBRARY euser.lib
+LIBRARY aknnotify.lib eiksrv.lib
+LIBRARY efsrv.lib
+LIBRARY charconv.lib bafl.lib apgrfx.lib  commonengine.lib estor.lib
+LIBRARY apparc.lib apmime.lib 
+LIBRARY ws32.lib cone.lib hal.lib sysutil.lib 
+//LIBRARY cryptography.lib pbe.lib etel3rdparty.lib ezip.lib 
+

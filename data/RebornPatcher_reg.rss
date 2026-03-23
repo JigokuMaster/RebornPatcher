@@ -1,0 +1,12 @@
+
+#include <appinfo.rh>     // must be included by all registration files
+
+UID2 KUidAppRegistrationResourceFile  // always this value for UID2
+UID3 0xEFA28201  // defined in the mmp file
+
+RESOURCE APP_REGISTRATION_INFO
+{
+    app_file = "RebornPatcher";
+    embeddability=KAppNotEmbeddable;
+    newfile=KAppDoesNotSupportNewFile;
+}

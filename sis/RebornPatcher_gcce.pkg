@@ -1,0 +1,38 @@
+; Installation file for Snapper application
+;
+; This is an auto-generated PKG file by Carbide.
+; This file uses variables specific to Carbide builds that will not work
+; on command-line builds. If you want to use this generated PKG file from the
+; command-line tools you will need to modify the variables with the appropriate
+; values: $(EPOCROOT), $(PLATFORM), $(TARGET)
+;
+;Language - standard language definitions
+&EN
+
+; standard SIS file header
+#{"RebornPatcher"},(0xEFA28201),1,0,0
+
+;Localised Vendor name
+%{"github.com/JigokuMaster"}
+:"github.com/JigokuMaster"
+
+
+
+;Supports Series 60 v 3.0
+[0x101F7961], 0, 0, 0, {"Series60ProductID"}
+
+;Supports S60 5th Edition
+[0x1028315F], 0, 0, 0, {"Series60ProductID"}
+
+;Supports Symbian^3
+[0x20022E6D], 0, 0, 0, {"Series60ProductID"}
+
+
+;Files to install
+;You should change the source paths to match that of your environment
+;<source> <destination>
+
+"$(EPOCROOT)epoc32\release\$(PLATFORM)\$(TARGET)\RebornPatcher.exe"		-"!:\sys\bin\RebornPatcher.exe"
+
+"$(EPOCROOT)epoc32\data\z\private\10003a3f\import\apps\RebornPatcher_reg.rsc"	-"!:\private\10003a3f\import\apps\RebornPatcher_reg.rsc"
+
