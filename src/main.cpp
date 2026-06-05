@@ -2,9 +2,11 @@
 #include <e32std.h>
 #include <e32base.h>
 #include <mmf/common/mmfcontrollerpluginresolver.h>
-#include <aknglobalnote.h>
 #include "RomPatcherEngine.h"
 
+
+#ifdef ENABLE_NOTES
+#include <aknglobalnote.h>
 
 static void ShowNoteL(const TDesC &aMsg)
 {
@@ -25,9 +27,16 @@ static void ShowErrorNoteL(const TInt aError)
     ShowNoteL(msg);
 }
 
+#endif
+
+
 static void DoMainL()
 {
 
+    CActiveScheduler* scheduler = new (ELeave) CActiveScheduler();
+    CleanupStack::PushL(scheduler);
+    CActiveScheduler::Install(scheduler);
+   
     RPointerArray<HBufC> patchList;
     CleanupResetAndDestroyPushL(patchList);
     RArray<TPatchStatus> patchStatus;
@@ -38,25 +47,29 @@ static void DoMainL()
     CleanupClosePushL(fs);
     RomPatcherEngine::GetPatchesStatusL(fs, patchList, patchStatus);
 
-    //TBuf <512> msg;
+#ifdef ENABLE_NOTES
 
-    /*msg.Format(_L("Found %d patches."), patchList.Count());
-    ShowNoteL(msg);*/
+    TBuf <512> msg;
+    msg.Format(_L("Found %d patches."), patchList.Count());
+    ShowNoteL(msg);
+#endif 
+
 
     for (TInt i = 0; i < patchList.Count(); i++)
     {
-	if (patchStatus[i] == EApplied){
+	if (patchStatus[i] == EApplied)
+	{
 	    continue;
 	}
 
-	
 	if (patchStatus[i] == EIdle)
 	{
 	    TPtrC patchName = patchList[i]->Des();
-	    TRAP_IGNORE(RomPatcherEngine::ApplyPatchL(fs, patchName));
+#ifdef ENABLE_NOTES
 
-	    //TRAPD(err, RomPatcherEngine::ApplyPatchL(fs, patchName));
-	    /*if (err == KErrNone)
+	    TRAPD(err, RomPatcherEngine::ApplyPatchL(fs, patchName));
+
+	    if (err == KErrNone)
 	    {
 		msg.Format(_L("%S applied."), &patchName);
 		ShowNoteL(msg);
@@ -65,8 +78,12 @@ static void DoMainL()
 	    {
 		msg.Format(_L("%S not applied (%d)"), &patchName, err);
 		ShowNoteL(msg);
-		break;
-	    }*/
+	    }
+#else 
+	    TRAP_IGNORE(RomPatcherEngine::ApplyPatchL(fs, patchName));
+
+#endif
+
 	} 
    	
     }
@@ -74,16 +91,20 @@ static void DoMainL()
     CleanupStack::PopAndDestroy(&patchStatus);
     CleanupStack::PopAndDestroy(&patchList);
     CleanupStack::PopAndDestroy(&fs);
+    User::After(5*1000000);
+    CleanupStack::PopAndDestroy(scheduler);
 }
 
 
 TInt E32Main() {
     CTrapCleanup *cleanup = CTrapCleanup::New(); 
     TRAPD(err, DoMainL()); 
-    /*if (err != KErrNone)
+#ifdef ENABLE_NOTES
+    if (err != KErrNone)
     {
 	TRAP_IGNORE(ShowErrorNoteL(err));
-    }*/
+    }
+#endif
     delete cleanup;
     return err;
 }

@@ -49,8 +49,6 @@ _LIT(KUNPATCHPATH, "d:\\RPPlusData\\");
 
 _LIT(KPATCHESPATH_C, "c:\\private\\101f80bf\\patches\\");
 
-//_LIT(KPATCHESPATH_C, "c:\\system\\patches\\");
-
 
 //#include "Notes.h"
 
@@ -519,14 +517,14 @@ LOCAL_C void DumpDefsL(RFs& fs, const TDesC& fname, RPointerArray<HBufC>& defs)
 
 LOCAL_C HBufC* DecryptPatchL(RFs& aFs, const TDesC& aFileName)
 	{
-	/*CData* data = CData::NewLC();
+	CData* data = CData::NewLC();
 	RBuf8 buf8(data->DecryptFromFileL(aFs, aFileName));
 	buf8.CleanupClosePushL();
 	HBufC* buf = HBufC::NewL( buf8.Length() * 2);
 	buf->Des().Copy(buf8);
 	CleanupStack::PopAndDestroy(&buf8);
 	CleanupStack::PopAndDestroy(data);	
-	return buf;*/
+	return buf;
 	return NULL;
 	}
 
@@ -747,19 +745,18 @@ _LIT(KPATCHESPATH, "\\Data\\patches\\");
 LOCAL_C TBool GetPatchFileName(RFs& aFs, const TDesC& aPatchNameAndExt, TDes& fname)
 {
 	
-	if (!GetPatchesDriveAndPath(aFs, fname))
-		return EFalse;
-
-	fname.Append( aPatchNameAndExt );
+	if (GetPatchesDriveAndPath(aFs, fname))
+	{
+	    fname.Append(aPatchNameAndExt);	
+	}
+    
 	if (!BaflUtils::FileExists(aFs, fname))
 	{
 	    fname.Zero();
 	    fname.Append(KPATCHESPATH_C);
-	    fname.Append(aPatchNameAndExt);
-	    return BaflUtils::FileExists(aFs, fname);
-	    
+	    fname.Append(aPatchNameAndExt); 
 	}
-	return ETrue;
+	return BaflUtils::FileExists(aFs, fname);
 }
 
 
@@ -808,6 +805,7 @@ void RomPatcherEngine::GetPatchesStatusL(CData* aData, RFs& aFs, RPointerArray<H
 		TParsePtrC parse(patchFile);
 		if (parse.DriveAndPath().MatchC(patchesPath) != 0)
 			continue;
+		
 		if ((parse.Ext().FindC(KPATCHEXT) < 0) && (parse.Ext().FindC(KPATCHEXTRPP) < 0))
 			continue;
 		
@@ -842,12 +840,15 @@ void RomPatcherEngine::GetPatchesStatusL(CData* aData, RFs& aFs, RPointerArray<H
 void RomPatcherEngine::GetPatchesStatusL(RFs& aFs, RPointerArray<HBufC>& aPatchList, RArray<TPatchStatus>& aPatchStatus)
 	{
 	TFileName patchesPath;
+	RPointerArray<HBufC> patchFileNames;
+
 	TBool foundPatchesPath = GetPatchesDriveAndPath(aFs, patchesPath);
-	if (!foundPatchesPath) return;	
- 
-	RPointerArray<HBufC> patchFileNames; 
+	
 	CleanupResetAndDestroyPushL(patchFileNames); 
-	FileUtils::ListFilesInDirectoryL(aFs, patchesPath, patchFileNames); 
+	if ( foundPatchesPath )
+	{
+	    FileUtils::ListFilesInDirectoryL(aFs, patchesPath, patchFileNames); 
+	}
 
 	if (BaflUtils::FolderExists(aFs, KPATCHESPATH_C))
 	{
@@ -856,7 +857,7 @@ void RomPatcherEngine::GetPatchesStatusL(RFs& aFs, RPointerArray<HBufC>& aPatchL
 
 	}
 
-
+ 
 	for (TInt i=0; i<patchFileNames.Count(); i++)
 		{
 		TPtrC patchFile = patchFileNames[i]->Des();
@@ -870,9 +871,11 @@ void RomPatcherEngine::GetPatchesStatusL(RFs& aFs, RPointerArray<HBufC>& aPatchL
 		}
 
 
-		if ((parse.Ext().FindC(KPATCHEXT) < 0) && (parse.Ext().FindC(KPATCHEXTRPP) < 0))
-			continue;
-		
+		//if ((parse.Ext().FindC(KPATCHEXT) < 0) && (parse.Ext().FindC(KPATCHEXTRPP) < 0))
+		//	continue;
+
+		if (parse.Ext().FindC(KPATCHEXTRPP) < 0) continue;
+
 		HBufC* patchName = parse.NameAndExt().AllocL();
 		aPatchList.Append( patchName );
 		

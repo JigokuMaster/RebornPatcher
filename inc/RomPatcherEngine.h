@@ -25,7 +25,7 @@
 //_LIT(KAUTOFILE, "c:\\System\\Data\\RebornPatcher.dat");
 //_LIT(KZIPFILE, "\\System\\Data\\RP_Patches.zip");
 _LIT(KPATCHEXT, ".dif");
-_LIT(KPATCHEXTRPP, ".rpp");
+_LIT(KPATCHEXTRPP, ".di2");
 
 
 class CAbstractLine;

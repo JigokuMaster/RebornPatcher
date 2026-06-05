@@ -9,18 +9,23 @@ CAPABILITY AllFiles
 EPOCHEAPSIZE 0x1000 0x500000
 EPOCSTACKSIZE 80000
 
+
+//MACRO ENABLE_NOTES
+
 SYSTEMINCLUDE /epoc32/include
+SYSTEMINCLUDE ../inc
 USERINCLUDE ../inc
+
 
 
 SOURCEPATH ..\src
 SOURCE main.cpp
-//SOURCE aes.cpp
+SOURCE aes.cpp
 SOURCE stringutils.cpp
 SOURCE fileutils.cpp
 SOURCE utils.cpp
 SOURCE rstringbuf.cpp
-//SOURCE phone.cpp
+SOURCE phone.cpp
 SOURCE Data.cpp
 SOURCE AbstractLine.cpp
 SOURCE LineEmpty.cpp
@@ -52,5 +57,5 @@ LIBRARY efsrv.lib
 LIBRARY charconv.lib bafl.lib apgrfx.lib  commonengine.lib estor.lib
 LIBRARY apparc.lib apmime.lib 
 LIBRARY ws32.lib cone.lib hal.lib sysutil.lib 
-//LIBRARY cryptography.lib pbe.lib etel3rdparty.lib ezip.lib 
+LIBRARY cryptography.lib pbe.lib etel3rdparty.lib ezip.lib 
 
